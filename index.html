@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sunrise Tea &amp; Snack Corner</title>
+<link rel="stylesheet" href="abc/tea.css">
+</head>
+<body>
+  <h1>Sunrise Tea &amp; Snack Corner</h1>
+  <p><img src="abc/tea.avif" alt="Tea" style="max-width: 100%;"></p>
+  <p>Fresh tea and warm snacks every morning.</p>
+
+  <h2>Today's Menu</h2>
+  <ul>
+    <li>Plain Tea - Rs. 100</li>
+    <li>Milk Tea - Rs. 150</li>
+    <li>Vegetable Roll - Rs. 120</li>
+  </ul>
+
+  <h2>Order Form</h2>
+  <form>
+    <label>Your Name:</label><br />
+    <input type="text" id="name" /><br /><br />
+
+    <label>Choose Item Price (Rs.):</label><br />
+    <select id="price">
+      <option value="100">Plain Tea - Rs. 100</option>
+      <option value="150">Milk Tea - Rs. 150</option>
+      <option value="120">Vegetable Roll - Rs. 120</option>
+    </select><br /><br />
+
+    <label>Quantity:</label><br />
+    <input type="number" id="qty" value="1" min="1" /><br /><br />
+
+    <button type="button" onclick="showOrder()">Place Order</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function calculateTotal(price, qty) {
+      return price * qty;
+    }
+
+    function showOrder() {
+      var name = document.getElementById("name").value;
+      var price = document.getElementById("price").value;
+      var qty = document.getElementById("qty").value;
+      var total = calculateTotal(price, qty);
+
+      document.getElementById("result").innerHTML =
+        "Thank you, " + name + "! Total: Rs. " + total;
+    }
+  </script>
+</body>
+</html>
